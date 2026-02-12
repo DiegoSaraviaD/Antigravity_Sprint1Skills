@@ -15,47 +15,14 @@ import Alert from '../components/common/Alert.jsx';
 import * as metricasService from '../services/metricasService.js';
 import './Dashboard.css';
 
+import { useDashboardStats } from '../hooks/useDashboardStats.js';
+
 /**
  * Dashboard page — time control and productivity overview.
  */
 export default function Dashboard() {
     const { user } = useAuth();
-    const [stats, setStats] = useState({
-        totalHorasMes: 0,
-        promedioDiario: 0,
-        diasTrabajados: 0,
-        jornadaMax: 0,
-        progreso: { current: 0, target: 40, percentage: 0 },
-        grafico: [],
-    });
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState(null);
-
-    useEffect(() => {
-        if (!user) return;
-
-        setLoading(true);
-        Promise.all([
-            metricasService.getStatsTiempo(user.id),
-            metricasService.getProgresoSemanal(user.id),
-            metricasService.getGraficoProductividad(user.id),
-        ])
-            .then(([statsRes, progresoRes, graficoRes]) => {
-                const firstError = [statsRes, progresoRes, graficoRes].find((r) => r.error);
-                if (firstError?.error) setError(firstError.error);
-
-                setStats({
-                    ...statsRes.data,
-                    progreso: progresoRes.data,
-                    grafico: graficoRes.data,
-                });
-                setLoading(false);
-            })
-            .catch((err) => {
-                setError('Error al cargar métricas del dashboard');
-                setLoading(false);
-            });
-    }, [user]);
+    const { stats, loading, error, setError } = useDashboardStats(user);
 
     if (loading) {
         return (
@@ -113,7 +80,7 @@ export default function Dashboard() {
                 />
                 <MetricCard
                     title="Eficiencia"
-                    value={stats.diasTrabajados > 0 ? `${((stats.totalHorasMes / (stats.diasTrabajados * 8)) * 100).toFixed(0)}%` : '0%'}
+                    value={stats.eficiencia}
                     subtitle="Vs jornada de 8h"
                     color="warning"
                     Icon={History}

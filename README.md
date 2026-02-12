@@ -103,6 +103,23 @@ erDiagram
     npm run dev
     ```
 
+## 🤖 RPSoft Agent Skills (Multi-Agent Architecture)
+
+Este proyecto utiliza **Agent Skills** para garantizar que tanto los desarrolladores como los agentes de IA (como Antigravity) sigan los mismos estándares de calidad y diseño de forma automática.
+
+### Skills Configurados (`.agent/skills/`)
+
+1.  **[rpsoft-ui](file:///.agent/skills/rpsoft-ui/skill.md)**:
+    -   **Propósito**: Estandarizar la interfaz visual.
+    -   **Reglas**: Uso obligatorio de variables en `src/styles/variables.css`, arquitectura atómica de componentes, y principios de diseño premium (glassmorphism, micro-animaciones).
+    -   **DoD**: Responsive, sin errores de consola y 100% tokenizado.
+
+2.  **[rpsoft-supabase](file:///.agent/skills/rpsoft-supabase/skill.md)**:
+    -   **Propósito**: Garantizar la integridad y seguridad de la base de datos.
+    -   **Reglas**: Naming en `snake_case`, uso de UUIDs, RLS (Row Level Security) obligatorio en todas las tablas y auditoría de políticas.
+
+Estas skills permiten que el agente sea proactivo en la detección de errores (ej. colores hardcodeados o lógica mezclada en la UI) y proponga refactorizaciones alineadas con el "backbone" del sistema.
+
 ## 📁 Estructura del Proyecto
 
 ```text

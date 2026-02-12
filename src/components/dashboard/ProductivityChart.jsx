@@ -46,23 +46,23 @@ export default function ProductivityChart({ data = [] }) {
                 <div className="flow-chart__container">
                     <ResponsiveContainer width="100%" height={280}>
                         <BarChart data={data} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
-                            <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" vertical={false} />
+                            <CartesianGrid strokeDasharray="3 3" stroke="var(--color-chart-grid)" vertical={false} />
                             <XAxis
                                 dataKey="fecha"
                                 tickFormatter={formatPeriod}
                                 stroke="var(--color-text-muted)"
-                                fontSize={12}
+                                fontSize="var(--font-size-xs)"
                                 tickLine={false}
                                 axisLine={false}
                             />
                             <YAxis
                                 tickFormatter={(v) => `${v}h`}
                                 stroke="var(--color-text-muted)"
-                                fontSize={12}
+                                fontSize="var(--font-size-xs)"
                                 tickLine={false}
                                 axisLine={false}
                             />
-                            <Tooltip content={<CustomTooltip />} cursor={{ fill: 'rgba(255,255,255,0.05)' }} />
+                            <Tooltip content={<CustomTooltip />} cursor={{ fill: 'var(--color-chart-grid)' }} />
                             <Bar
                                 dataKey="horas"
                                 name="Horas"
@@ -71,7 +71,7 @@ export default function ProductivityChart({ data = [] }) {
                                 {data.map((entry, index) => (
                                     <Cell
                                         key={`cell-${index}`}
-                                        fill={entry.horas >= 8 ? '#10b981' : 'var(--color-accent-primary)'}
+                                        fill={entry.horas >= 8 ? 'var(--color-success)' : 'var(--color-accent-primary)'}
                                     />
                                 ))}
                             </Bar>
