@@ -19,9 +19,78 @@
 
 .dashboard__grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: var(--space-6);
+    margin-bottom: var(--space-8);
+}
+
+/* ── Dashboard Sections Layout ── */
+.dashboard__sections {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: var(--space-6);
+    align-items: start;
+}
+
+.holidays-card {
+    height: 100%;
+}
+
+.holidays-card__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
     margin-bottom: var(--space-6);
+    padding-bottom: var(--space-4);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.holidays-card__header h3 {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+}
+
+.holidays-card__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+.holiday-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    padding: var(--space-3);
+    background: var(--color-bg-elevated);
+    border-radius: var(--radius-md);
+    transition: background var(--transition-fast);
+}
+
+.holiday-item:hover {
+    background: var(--color-bg-surface-hover);
+}
+
+.holiday-item__date {
+    background: var(--color-accent-primary-glow);
+    color: var(--color-accent-primary);
+    padding: var(--space-2);
+    border-radius: var(--radius-sm);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-bold);
+    min-width: 50px;
+    text-align: center;
+}
+
+.holiday-item__name {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text-primary);
+}
+
+@media (max-width: 1280px) {
+    .dashboard__sections {
+        grid-template-columns: 1fr;
+    }
 }
 
 @media (max-width: 1024px) {

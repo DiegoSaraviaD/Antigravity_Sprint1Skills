@@ -6,9 +6,9 @@ Una aplicación web moderna y profesional diseñada para la gestión y control d
 
 -   **Gestión de Autenticación**: Registro e inicio de sesión seguro mediante **Supabase Auth**.
 -   **Control de Jornadas**: Registro preciso de inicio, pausa y fin de jornada con cálculo automático de horas.
--   **Dashboard de Productividad**: Visualización de horas totales, promedio diario, días trabajados y récords de jornada.
--   **Historial Detallado**: Listado completo de jornadas anteriores con estados y duraciones.
--   **Sincronización Automática**: Integración profunda con Supabase mediante Triggers para recálculo de métricas en tiempo real.
+-   **Dashboard de Productividad**: Visualización de horas totales, promedio diario, días trabajados y feriados próximos (API Integration).
+-   **Identidad Visual**: Marca renovada con logo premium y layout optimizado (Visual Feedback).
+-   **Sincronización Automática**: Integración profunda con Supabase y APIs externas.
 -   **Diseño Responsive**: Interfaz optimizada para dispositivos móviles, tablets y desktop.
 -   **Iconografía Profesional**: Uso de la librería `lucide-react` para una estética premium y consistente.
 
@@ -119,6 +119,13 @@ Este proyecto utiliza **Agent Skills** para garantizar que tanto los desarrollad
     -   **Reglas**: Naming en `snake_case`, uso de UUIDs, RLS (Row Level Security) obligatorio en todas las tablas y auditoría de políticas.
 
 Estas skills permiten que el agente sea proactivo en la detección de errores (ej. colores hardcodeados o lógica mezclada en la UI) y proponga refactorizaciones alineadas con el "backbone" del sistema.
+
+## 🤝 Coordinación Multi-Agente (Secciones 4 y 5)
+
+Este proyecto demuestra flujos de trabajo paralelos y coordinación entre agentes:
+- **API Task**: Integración de [Nager.Date](https://date.nager.at/) para planificación de descansos.
+- **UI Task**: Implementación de feedback visual y branding dinámico.
+- **Debug Task**: Resolución guiada de errores de integración (ver [debug-log-v2.md](file:///d:/aaqa/docs/debug-log-v2.md)).
 
 ## 📁 Estructura del Proyecto
 

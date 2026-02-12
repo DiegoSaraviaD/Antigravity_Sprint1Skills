@@ -1,6 +1,6 @@
 import React from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
-import { LayoutDashboard, Clock, History } from 'lucide-react';
+import { LayoutDashboard, Clock, History, Boxes } from 'lucide-react';
 import { NAV_ITEMS } from '../../utils/constants.js';
 import './Sidebar.css';
 
@@ -23,6 +23,12 @@ export default function Sidebar({ isOpen, onClose }) {
             {isOpen && <div className="sidebar-overlay" onClick={onClose} />}
 
             <aside className={`sidebar ${isOpen ? 'sidebar--open' : ''}`}>
+                <div className="sidebar__brand">
+                    <div className="sidebar__logo-container">
+                        <Boxes size={28} className="sidebar__logo-icon" />
+                    </div>
+                    <span className="sidebar__brand-name">RPSoft</span>
+                </div>
                 <nav className="sidebar__nav">
                     {NAV_ITEMS.map((item) => (
                         <NavLink

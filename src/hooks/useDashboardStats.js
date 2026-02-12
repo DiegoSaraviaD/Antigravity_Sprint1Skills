@@ -1,5 +1,5 @@
-import { useState, useEffect } from 'react';
 import * as metricasService from '../services/metricasService.js';
+import * as holidayService from '../services/holidayService.js';
 
 /**
  * useDashboardStats Hook
@@ -14,7 +14,8 @@ export function useDashboardStats(user) {
         jornadaMax: 0,
         progreso: { current: 0, target: 40, percentage: 0 },
         grafico: [],
-        eficiencia: '0%'
+        eficiencia: '0%',
+        feriados: []
     });
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
@@ -27,9 +28,10 @@ export function useDashboardStats(user) {
             metricasService.getStatsTiempo(user.id),
             metricasService.getProgresoSemanal(user.id),
             metricasService.getGraficoProductividad(user.id),
+            holidayService.getHolidays('PE')
         ])
-            .then(([statsRes, progresoRes, graficoRes]) => {
-                const firstError = [statsRes, progresoRes, graficoRes].find((r) => r.error);
+            .then(([statsRes, progresoRes, graficoRes, holidayRes]) => {
+                const firstError = [statsRes, progresoRes, graficoRes, holidayRes].find((r) => r.error);
                 if (firstError?.error) {
                     setError(firstError.error);
                     setLoading(false);
@@ -47,7 +49,8 @@ export function useDashboardStats(user) {
                     ...statsData,
                     progreso: progresoRes.data,
                     grafico: graficoRes.data,
-                    eficiencia
+                    eficiencia,
+                    feriados: holidayRes.data.slice(0, 3) // Only show next 3 holidays
                 });
                 setLoading(false);
             })

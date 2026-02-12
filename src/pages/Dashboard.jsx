@@ -42,7 +42,9 @@ export default function Dashboard() {
             {error && <Alert message={error} type="warning" onClose={() => setError(null)} />}
 
             <div className="dashboard__grid">
+                {/* ... existing cards ... */}
                 <MetricCard
+                    // I'll keep the existing cards and add the holidays section below
                     title="Horas del Mes"
                     value={`${stats.totalHorasMes.toFixed(1)}h`}
                     color="primary"
@@ -87,7 +89,34 @@ export default function Dashboard() {
                 />
             </div>
 
-            <ProductivityChart data={stats.grafico} />
+            <div className="dashboard__sections">
+                <div className="dashboard__chart-section">
+                    <ProductivityChart data={stats.grafico} />
+                </div>
+
+                <div className="dashboard__holidays-section">
+                    <Card className="holidays-card">
+                        <div className="holidays-card__header">
+                            <h3>Próximos Feriados</h3>
+                            <Calendar size={18} />
+                        </div>
+                        <div className="holidays-card__list">
+                            {stats.feriados.length > 0 ? (
+                                stats.feriados.map((f, i) => (
+                                    <div key={i} className="holiday-item">
+                                        <div className="holiday-item__date">
+                                            {new Date(f.date).toLocaleDateString('es-PE', { day: '2-digit', month: 'short' })}
+                                        </div>
+                                        <div className="holiday-item__name">{f.localName}</div>
+                                    </div>
+                                ))
+                            ) : (
+                                <p className="text-muted">No hay feriados próximos</p>
+                            )}
+                        </div>
+                    </Card>
+                </div>
+            </div>
         </div>
     );
 }
